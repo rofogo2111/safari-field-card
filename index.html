@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en-IE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>D5300 safari field card</title>
+<meta name="theme-color" content="#2f4f5f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="D5300 card">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<style>
+:root{--ink:#15191a;--muted:#4a524d;--paper:#fffdf8;--card:#fff;--line:#d6d0c2;--hd:#2f4f5f;--gold:#f2c46d;
+--olive:#3d4a2f;--ochre:#a86510;--ochre-l:#f6e7cc;--sky:#235a78;--sky-l:#dfeef6;--red:#9c2a22;--red-l:#f7dfdc;--sage-l:#e7ecdc;--tick:#2f7a3a}
+body.dim{--ink:#e9e4d8;--muted:#b8b1a2;--paper:#121416;--card:#1c1f22;--line:#343a3e;--hd:#1d2f38;--gold:#d9a94e;
+--olive:#a9bb8a;--ochre:#e0a04a;--ochre-l:#2b2418;--sky:#8cc3e0;--sky-l:#172630;--red:#ef8a80;--red-l:#2e1a18;--sage-l:#1d2419;--tick:#6fcf7e}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;background:var(--paper);color:var(--ink);font-size:18px;line-height:1.4;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+header{background:var(--hd);color:#fff;padding:calc(env(safe-area-inset-top) + 10px) 16px 12px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:5}
+header h1{font-size:20px;line-height:1.15;font-weight:800;flex:1}
+header h1 span{color:var(--gold)}
+header small{display:block;font-size:13px;font-weight:500;opacity:.9;margin-top:2px}
+#dimBtn{background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:10px;padding:9px 11px;font-size:15px;font-weight:700;min-height:44px}
+main{padding:14px 14px 8px;max-width:640px;margin:0 auto}
+section{margin-bottom:26px}
+h2{font-size:15px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);font-weight:800;margin:4px 2px 10px}
+h3{font-size:20px;font-weight:800;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+h3 svg{flex:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 15px;margin-bottom:12px}
+.card.sky{background:var(--sky-l);border-color:transparent}
+.card.ochre{background:var(--ochre-l);border-color:transparent}
+.card.red{background:var(--red-l);border-color:transparent}
+.card.sage{background:var(--sage-l);border-color:transparent}
+.card.dark{background:var(--hd);color:#fff;border:0}
+.card.dark b{color:var(--gold)}
+.recipe{font-size:21px;font-weight:800;color:var(--sky);margin:2px 0 8px;line-height:1.25}
+ul{padding-left:22px} li{margin:5px 0}
+.note{font-size:15px;color:var(--muted)}
+.k{display:inline-block;border:1.5px solid currentColor;border-radius:6px;padding:0 6px;font-weight:800;font-size:16px;line-height:1.35}
+.warn{color:var(--red);font-weight:800}
+/* ready state tick list */
+.ready{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.ready button{font:inherit;color:inherit;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:11px 12px 12px;min-height:104px;position:relative;cursor:pointer}
+.ready small{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);font-weight:700}
+.ready b{display:block;font-size:24px;line-height:1.15;margin:3px 0 2px}
+.ready i{display:block;font-style:normal;font-size:14px;color:var(--muted);line-height:1.25}
+.ready button::after{content:"";position:absolute;top:10px;right:10px;width:24px;height:24px;border-radius:50%;border:2px solid var(--line)}
+.ready button.done{border-color:var(--tick);background:color-mix(in srgb,var(--tick) 12%,var(--card))}
+.ready button.done::after{border-color:var(--tick);background:var(--tick) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat}
+.progress{display:flex;align-items:center;gap:10px;margin:0 2px 12px;font-weight:700}
+.progress span{flex:1}
+.btn{font:inherit;font-size:16px;font-weight:700;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:12px;padding:10px 14px;min-height:44px}
+.allset{display:none;background:var(--tick);color:#fff;border-radius:12px;padding:10px 14px;font-weight:800;margin-bottom:12px;text-align:center}
+.allset.on{display:block}
+.noscript-only{display:none}
+/* situations table as cards */
+.sit .set{font-weight:800;color:var(--sky);font-size:19px;margin:2px 0 6px}
+/* lens diagram */
+.lens{width:100%;max-width:420px;display:block;margin:4px auto 10px}
+/* tab bar (only when JS runs) */
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--card);border-top:1px solid var(--line);display:flex;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+nav.tabs a{flex:1;text-decoration:none;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;font-weight:700;padding:5px 0;border-radius:10px;min-height:52px}
+nav.tabs a svg{width:26px;height:26px}
+nav.tabs a.on{color:var(--hd);background:var(--sage-l)}
+body.dim nav.tabs a.on{color:var(--gold)}
+body.js section{display:none} body.js section.on{display:block}
+body:not(.js) nav.tabs{position:static;flex-wrap:wrap;border:0;padding:8px 10px}
+body:not(.js){padding-bottom:20px}
+body:not(.js) #dimBtn{display:none}
+body:not(.js) .ready button::after{display:none}
+body:not(.js) #resetBtn,body:not(.js) .progress{display:none}
+footer{font-size:13px;color:var(--muted);padding:6px 4px 14px;line-height:1.4}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <symbol id="i-check" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7.5 12.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ <symbol id="i-land" viewBox="0 0 24 24"><path d="M1 19l7-9 4 5 3-3 8 7z" fill="currentColor"/><circle cx="17" cy="6" r="2.5" fill="currentColor"/></symbol>
+ <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4" fill="currentColor"/><path d="M4 21c0-5 3.5-8 8-8s8 3 8 8z" fill="currentColor"/></symbol>
+ <symbol id="i-tree" viewBox="0 0 24 24"><path d="M2 21h20" stroke="currentColor" stroke-width="1.6"/><path d="M11 21v-8h2v8z" fill="currentColor"/><path d="M3 11c2-3 6-4 9-4s7 1 9 4c-4 1-14 1-18 0z" fill="currentColor"/><path d="M15 21l1-4h3l1 4z" fill="currentColor"/></symbol>
+ <symbol id="i-dusk" viewBox="0 0 24 24"><path d="M2 17h20" stroke="currentColor" stroke-width="2"/><path d="M6 17a6 6 0 0 1 12 0z" fill="currentColor"/><path d="M12 5v3M4.5 8.5l2 2M19.5 8.5l-2 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+ <symbol id="i-moon" viewBox="0 0 24 24"><path d="M15 3a9 9 0 1 0 6 15A8 8 0 0 1 15 3z" fill="currentColor"/></symbol>
+ <symbol id="i-balloon" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 4 4 7 5.5 9h3C15 16 19 13 19 9a7 7 0 0 0-7-7z" fill="currentColor"/><rect x="10" y="19.5" width="4" height="3" rx=".5" fill="currentColor"/></symbol>
+ <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3.2" fill="currentColor"/></symbol>
+ <symbol id="i-lens" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 6v12M13 6v12" stroke="currentColor" stroke-width="2"/></symbol>
+ <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+ <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 2l11 20H1z" fill="currentColor"/><path d="M12 9v6" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="18.2" r="1.4" fill="#fff"/></symbol>
+</defs></svg>
+
+<header>
+ <h1>Nikon D5300 <span>+</span> Tamron 18-270<small>Safari field card · Kenya, March 2027</small></h1>
+ <button id="dimBtn" type="button" aria-pressed="false">Dim</button>
+</header>
+
+<nav class="tabs" id="tabs">
+ <a href="#ready"><svg><use href="#i-check"/></svg>Ready</a>
+ <a href="#scenes"><svg><use href="#i-land"/></svg>Scenes</a>
+ <a href="#situations"><svg><use href="#i-dusk"/></svg>More</a>
+ <a href="#lens"><svg><use href="#i-lens"/></svg>Lens</a>
+ <a href="#fixes"><svg><use href="#i-sun"/></svg>Fixes</a>
+ <a href="#mistakes"><svg><use href="#i-warn"/></svg>Avoid</a>
+</nav>
+
+<main>
+<section id="ready">
+ <h2>Ready state: set every morning</h2>
+ <div class="progress"><span id="count">0 of 8 set</span><button class="btn" id="resetBtn" type="button">Clear ticks</button></div>
+ <div class="allset" id="allset">All set. Go and shoot.</div>
+ <div class="ready" id="readyGrid">
+  <button type="button" data-k="mode"><small>Mode</small><b>A</b><i>not the green AUTO</i></button>
+  <button type="button" data-k="ap"><small>Aperture</small><b>f/8</b><i>sharp front to back</i></button>
+  <button type="button" data-k="iso"><small>ISO</small><b>Auto ≤ 3200</b><i>keeps the shutter safe</i></button>
+  <button type="button" data-k="ev"><small>Exposure comp.</small><b>± 0</b><i>back to 0 after use</i></button>
+  <button type="button" data-k="af"><small>Focus</small><b>AF-S</b><i>thumb on AE-L/AF-L</i></button>
+  <button type="button" data-k="drive"><small>Drive</small><b>Single</b><i>CL for people, action</i></button>
+  <button type="button" data-k="lens"><small>Lens switches</small><b>AF · VC ON</b><i>zoom lock off</i></button>
+  <button type="button" data-k="flash"><small>Flash</small><b>Down</b><i>never on game drives</i></button>
+ </div>
+ <p class="note" style="margin:-2px 2px 14px">Tap each one as you set it. The ticks clear by themselves the next day.</p>
+
+ <div class="card sky"><b>Its job:</b> the picture around the animal. When the main camera is on a close-up, pick this one up and go wide.</div>
+
+ <div class="card ochre">
+  <h3>Back-button focus</h3>
+  <p>The <span class="k">AE-L/AF-L</span> button (top right of the back) focuses. The shutter button only takes the picture. Set this up once at home (see the set-up sheet).</p>
+  <p style="margin-top:8px">To change focus mode or AF-area mode: press <span class="k">i</span>, then pick it on the screen.</p>
+ </div>
+
+ <div class="card red">
+  <h3><svg width="24" height="24" style="color:var(--red)"><use href="#i-warn"/></svg>Reset after use</h3>
+  <p style="font-size:19px">Exposure comp. <b>0</b> · mode <b>A</b> · <b>f/8</b> · flash <b>down</b> · zoom <b>locked</b>.</p>
+ </div>
+
+ <div class="card dark"><b>Golden rule:</b> this camera tells the story around the animal. Go wide: the place, the people, the vehicle.</div>
+</section>
+
+<section id="scenes">
+ <h2>Scenes</h2>
+ <div class="card">
+  <h3><svg width="24" height="24" style="color:var(--olive)"><use href="#i-land"/></svg>Landscape</h3>
+  <div class="recipe">A · f/8–f/11 · 18–35 mm</div>
+  <ul>
+   <li>Focus a third of the way into the scene.</li>
+   <li>Put an acacia or the track in front for depth.</li>
+   <li>Add a person or vehicle for scale.</li>
+   <li>Keep the horizon level: use the grid.</li>
+  </ul>
+ </div>
+ <div class="card">
+  <h3><svg width="24" height="24" style="color:var(--red)"><use href="#i-person"/></svg>People</h3>
+  <div class="recipe">A · f/5.6 · 70–135 mm</div>
+  <ul>
+   <li><b>Ask first.</b> Your guide knows the etiquette.</li>
+   <li>Focus on the nearest eye.</li>
+   <li>Sun behind them: +0.7 EV.</li>
+   <li>A group: step back and go to f/8.</li>
+  </ul>
+ </div>
+ <div class="card">
+  <h3><svg width="24" height="24" style="color:var(--olive)"><use href="#i-tree"/></svg>Animal in its place</h3>
+  <div class="recipe">A · f/8 · 18–100 mm</div>
+  <ul>
+   <li>A herd on the plain, sky above.</li>
+   <li>An elephant beside the vehicle.</li>
+   <li>Moving: <b>AF-C</b>, 1/500 s or faster.</li>
+   <li>Don’t clip feet or trunks.</li>
+  </ul>
+ </div>
+</section>
+
+<section id="situations">
+ <h2>More situations</h2>
+ <p class="note" style="margin:0 2px 12px">Start from the ready state. Change only what the card says.</p>
+ <div class="card sit">
+  <h3><svg width="24" height="24" style="color:var(--ochre)"><use href="#i-dusk"/></svg>Sunrise, sunset</h3>
+  <div class="set">A · f/8–f/11 · −0.7 to −1 EV</div>
+  <p>Don’t meter the sun: point at mid-tone sky beside it. Silhouette a giraffe or an acacia. Below 1/30 s, use the beanbag.</p>
+ </div>
+ <div class="card sit">
+  <h3><svg width="24" height="24" style="color:var(--sky)"><use href="#i-moon"/></svg>Camp and dusk</h3>
+  <div class="set">A · 18 mm · f/3.5 · ISO up to 3200</div>
+  <p>Elbows in, breathe out, press gently. About 1/30 s at 18 mm is often possible with VC on.</p>
+ </div>
+ <div class="card sit">
+  <h3><svg width="24" height="24" style="color:var(--ochre)"><use href="#i-balloon"/></svg>Balloon flight</h3>
+  <div class="set">S · 1/500 s · Auto ISO</div>
+  <p>Go wide for the scene, 100–270 mm for herds below. Strap round your wrist. Include the basket edge for scale.</p>
+ </div>
+ <div class="card sit">
+  <h3><svg width="24" height="24" style="color:var(--olive)"><use href="#i-eye"/></svg>Very close animal</h3>
+  <div class="set">A · f/8 · 18–50 mm · AF-C</div>
+  <p>The elephant by the vehicle, the lion on the track: show the whole animal and its setting. Closest focus is 0.49 m.</p>
+ </div>
+</section>
+
+<section id="lens">
+ <h2>The lens controls</h2>
+ <div class="card">
+  <svg class="lens" viewBox="0 0 230 96" role="img" aria-label="Lens switches: focus AF, stabiliser VC ON, zoom lock at 18 mm">
+   <rect x="2" y="2" width="226" height="80" rx="8" fill="#e9e6dc" stroke="#9b968a"/>
+   <g font-weight="800" text-anchor="middle" font-family="-apple-system,Arial,sans-serif">
+    <rect x="12" y="10" width="64" height="64" rx="6" fill="#fff" stroke="#888"/>
+    <rect x="18" y="16" width="52" height="24" rx="4" fill="#56663f"/><text x="44" y="33" font-size="13" fill="#fff">AF</text><text x="44" y="60" font-size="11" fill="#999">MF</text>
+    <rect x="84" y="10" width="64" height="64" rx="6" fill="#fff" stroke="#888"/>
+    <rect x="90" y="16" width="52" height="24" rx="4" fill="#2f6c8f"/><text x="116" y="33" font-size="13" fill="#fff">VC ON</text><text x="116" y="60" font-size="11" fill="#999">OFF</text>
+    <rect x="156" y="10" width="64" height="64" rx="6" fill="#fff" stroke="#888"/>
+    <rect x="162" y="16" width="52" height="24" rx="4" fill="#c47f1a"/><text x="188" y="33" font-size="13" fill="#fff">LOCK</text><text x="188" y="60" font-size="11" fill="#999">at 18 mm</text>
+   </g>
+   <g font-size="9" fill="#8a8579" text-anchor="middle" font-family="-apple-system,Arial,sans-serif"><text x="44" y="93">focus</text><text x="116" y="93">stabiliser</text><text x="188" y="93">zoom lock</text></g>
+  </svg>
+ </div>
+ <div class="card red"><p><span class="warn">Never turn the focus ring while the lens is set to AF.</span> Tamron warns it can damage the lens. Switch to <b>MF</b> first.</p></div>
+ <div class="card sky"><p><span class="k">VC ON</span> hand-held and on the beanbag (field practice). Without VC, keep the shutter at 1/(focal length × 1.5) or faster: <b>1/400 s at 270 mm</b>.</p></div>
+ <div class="card ochre"><p><span class="k">LOCK</span> at 18 mm when carrying, so the lens doesn’t slide out.</p></div>
+</section>
+
+<section id="fixes">
+ <h2>Exposure quick fixes</h2>
+ <div class="card ochre">
+  <ul>
+   <li><b>Bright sky in the frame:</b> −0.3 to −0.7 EV to keep the clouds.</li>
+   <li><b>Face in shadow, sun behind:</b> +0.7 EV. Or pop up the flash and set flash compensation to about −1 (field practice), then put the flash down.</li>
+   <li><b>Very bright scene</b> (pale sand, salt pan): +0.7 to +1 EV.</li>
+   <li><b>Very dark scene:</b> −0.7 to −1 EV.</li>
+  </ul>
+ </div>
+ <div class="card">
+  <h3>How to set them</h3>
+  <p><b>Exposure comp.:</b> hold <span class="k">±</span> and turn the command dial. <b>Then reset to 0.</b></p>
+  <p style="margin-top:8px"><b>Flash comp.:</b> hold the flash button and <span class="k">±</span> together, and turn the command dial. It stays set when the camera is off, so put it back to ±0.</p>
+ </div>
+ <h2 style="margin-top:22px">Composition</h2>
+ <div class="card sage">
+  <ul>
+   <li><b>Thirds:</b> horizon on a third line, subject where the lines cross.</li>
+   <li><b>Room to move:</b> leave space where the animal looks or goes.</li>
+   <li><b>Get low:</b> flip out the screen for eye-level shots.</li>
+  </ul>
+ </div>
+</section>
+
+<section id="mistakes">
+ <h2>Mistakes to avoid</h2>
+ <div class="card red">
+  <ul>
+   <li><b>Green AUTO mode:</b> the flash pops up by itself in poor light. Stay in A.</li>
+   <li><b>Scene modes:</b> the camera picks the settings for you and ignores your ready state.</li>
+   <li>Turning the focus ring in AF (lens damage).</li>
+   <li>Tilted horizons on wide shots.</li>
+   <li>Leaving it in the bag. Use it at every sighting.</li>
+  </ul>
+ </div>
+ <footer>Lens facts are from the Tamron B008 manual. Button names, AUTO flash, scene modes and flash compensation are from the Nikon D5300 Reference Manual. Other settings are general field practice. Version 1, 1 January 2027.</footer>
+</section>
+</main>
+
+<script>
+(function(){
+ document.body.classList.add('js');
+ var tabs=[].slice.call(document.querySelectorAll('#tabs a'));
+ var secs=[].slice.call(document.querySelectorAll('main section'));
+ function show(id){
+  if(!document.getElementById(id)) id='ready';
+  secs.forEach(function(s){s.classList.toggle('on',s.id===id)});
+  tabs.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+id)});
+  window.scrollTo(0,0);
+  try{localStorage.setItem('tab',id)}catch(e){}
+ }
+ tabs.forEach(function(a){a.addEventListener('click',function(ev){ev.preventDefault();show(a.getAttribute('href').slice(1))})});
+ var start='ready'; try{start=localStorage.getItem('tab')||'ready'}catch(e){}
+ show(start);
+
+ // Ready-state ticks, cleared each new day
+ var today=new Date().toDateString(), state={};
+ try{var saved=JSON.parse(localStorage.getItem('ticks')||'{}'); if(saved.day===today) state=saved.t||{}}catch(e){}
+ var btns=[].slice.call(document.querySelectorAll('#readyGrid button'));
+ function paint(){
+  var n=0; btns.forEach(function(b){var on=!!state[b.dataset.k]; b.classList.toggle('done',on); b.setAttribute('aria-pressed',on); if(on)n++});
+  document.getElementById('count').textContent=n+' of '+btns.length+' set';
+  document.getElementById('allset').classList.toggle('on',n===btns.length);
+  try{localStorage.setItem('ticks',JSON.stringify({day:today,t:state}))}catch(e){}
+ }
+ btns.forEach(function(b){b.addEventListener('click',function(){state[b.dataset.k]=!state[b.dataset.k];paint()})});
+ document.getElementById('resetBtn').addEventListener('click',function(){state={};paint()});
+ paint();
+
+ // Dim mode
+ var dim=document.getElementById('dimBtn');
+ function setDim(on){document.body.classList.toggle('dim',on);dim.textContent=on?'Bright':'Dim';dim.setAttribute('aria-pressed',on);
+  document.querySelector('meta[name=theme-color]').setAttribute('content',on?'#1d2f38':'#2f4f5f');try{localStorage.setItem('dim',on?'1':'0')}catch(e){}}
+ dim.addEventListener('click',function(){setDim(!document.body.classList.contains('dim'))});
+ try{setDim(localStorage.getItem('dim')==='1')}catch(e){}
+
+ if('serviceWorker' in navigator && location.protocol==='https:'){navigator.serviceWorker.register('sw.js')}
+})();
+</script>
+</body>
+</html>
